@@ -132,6 +132,18 @@ body.aluno .regras .borrao{filter:none;user-select:auto;pointer-events:auto}
 .eb h3 small{display:block;margin-top:4px;font:600 13px 'Barlow';text-transform:none;color:var(--cinza)}
 .eb p{margin-top:8px;font-size:15px}
 
+.grade{margin-top:22px;display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:800px){.grade{grid-template-columns:1fr 1fr}}
+.mod{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(15,25,50,.06);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.mod>b{flex:none;font:800 30px/1 'Barlow Condensed';color:var(--lar)}
+.mod>div{flex:1}
+.mod h3{font:800 20px/1.05 'Barlow Condensed';text-transform:uppercase}
+.mod p{margin-top:4px;font-size:14px;color:var(--cinza)}
+.mod>span{flex:none;font:700 11px 'Barlow Condensed';letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);border:1px solid var(--linha);border-radius:20px;padding:3px 8px;margin-top:2px}
+.mod.destaque{background:var(--navy);color:#fff}
+.mod.destaque p{color:rgba(255,255,255,.75)}
+.mod.destaque>span{background:var(--lar);border-color:var(--lar);color:var(--navy)}
+.mod.final{border:2px dashed var(--lar);box-shadow:none}
 .passos{margin-top:22px;display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
 .passos div{background:var(--navy);color:#fff;border-radius:14px;padding:22px 20px}
@@ -260,10 +272,27 @@ footer a{color:var(--cinza)}
   </div>
 </section>
 
+<section class="sec" id="grade">
+  <div class="k">O curso completo</div>
+  <h2>A grade da <em>Universidade MEP</em></h2>
+  <p class="intro">Mais do que aplicar um produto: como ser um construtor mais valorizado, entregar obra melhor e ganhar mais. Os módulos vão sendo liberados aos poucos, e quem está cadastrado recebe o aviso pelo WhatsApp.</p>
+  <div class="grade">
+    <div class="mod"><b>01</b><div><h3>O construtor que evolui</h3><p>O valor de quem se aperfeiçoa, de manter a equipe na obra e de ter identidade profissional.</p></div><span>Em breve</span></div>
+    <div class="mod"><b>02</b><div><h3>A evolução construtiva</h3><p>Do convencional ao Sistema MEP: menos esforço, mais saúde e mais qualidade no trabalho da equipe.</p></div><span>Em breve</span></div>
+    <div class="mod"><b>03</b><div><h3>A parede que dá lucro</h3><p>Rentabilidade na obra, menos desperdício e cliente satisfeito com uma equipe diferenciada.</p></div><span>Em breve</span></div>
+    <div class="mod"><b>04</b><div><h3>O material MEP</h3><p>O que é argamassa polimérica, por que não leva água e as normas que ela atende.</p></div><span>Em breve</span></div>
+    <div class="mod destaque"><b>05</b><div><h3>Missão Parede MEP</h3><p>O método por etapa, do MEP 10 ao MEP 40, em vídeos no estilo jogo, com a técnica padrão e o uso de nível laser.</p></div><span>Em produção</span></div>
+    <div class="mod"><b>06</b><div><h3>Calcular a obra</h3><p>A calculadora do site e a conta rápida na obra: quantos baldes a parede precisa.</p></div><span>Em breve</span></div>
+    <div class="mod"><b>07</b><div><h3>Obra limpa</h3><p>Gestão de resíduos: menos água, menos entulho e balde reaproveitado no canteiro.</p></div><span>Em breve</span></div>
+    <div class="mod"><b>08</b><div><h3>O mercado premium</h3><p>Como o mercado enxerga equipes qualificadas e o que as obras premium procuram.</p></div><span>Em breve</span></div>
+    <div class="mod final"><b>✓</b><div><h3>Certificação</h3><p>Teste final e certificado de Aplicador Certificado MEP.</p></div><span>Em breve</span></div>
+  </div>
+</section>
+
 <section class="sec">
-  <div class="k">Trilha 2 · em gravação</div>
-  <h2>Uma aula para <em>cada etapa</em></h2>
-  <p class="intro">Estamos gravando em obra a aplicação de cada produto do sistema. Quem está cadastrado recebe o aviso pelo WhatsApp quando cada aula sair.</p>
+  <div class="k">Módulo 05 · em produção</div>
+  <h2>Missão Parede MEP: <em>uma fase por etapa</em></h2>
+  <p class="intro">Quatro fases, um produto em cada. Os vídeos estão sendo produzidos, e as gravações em obra vêm logo depois.</p>
   <div class="etp">
     <article class="ec"><div class="em"><img src="../orcamento/mep10.webp" alt="Primeira fiada nivelada com MEP 10" loading="lazy"><span class="tag">Em breve</span></div>
       <div class="eb"><h3><span>MEP 10</span> Nivelamento<small>Primeira fiada</small></h3><p>Como nivelar a primeira fiada sobre baldrame, viga ou laje, e quando a base precisa ser regularizada antes.</p></div></article>
