@@ -326,6 +326,14 @@ footer{text-align:center;margin-top:28px;font-size:13px;color:var(--cinza);paddi
   // Guarda a campanha que trouxe a pessoa (utm_*), para saber qual anúncio converte.
   var q = new URLSearchParams(location.search), utm = [];
   ['utm_source','utm_campaign','utm_content'].forEach(function(k){ if(q.get(k)) utm.push(q.get(k)); });
+  // Programa Seja Parceiro MEP: o link do parceiro traz ?parceiro=CODIGO.
+  // Guarda por 30 dias no aparelho, para valer mesmo se a pessoa voltar depois.
+  var parceiro = (q.get('parceiro') || '').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
+  try {
+    if (parceiro) localStorage.setItem('mep-parceiro', JSON.stringify({ c:parceiro, t:Date.now() }));
+    else { var pg = JSON.parse(localStorage.getItem('mep-parceiro') || 'null'); if (pg && Date.now() - pg.t < 30*864e5) parceiro = pg.c; }
+  } catch(e) {}
+  if (parceiro) utm.push('Indicação do parceiro ' + parceiro);
 
   var tel = document.getElementById('tel');
   tel.addEventListener('input', function(){
@@ -368,7 +376,8 @@ footer{text-align:center;margin-top:28px;font-size:13px;color:var(--cinza);paddi
       if (window.fbq) fbq('track', 'Lead', { content_name: perfil + ' · ' + porte });
       var primeiro = nome.split(' ')[0];
       var texto = 'Olá! Sou ' + nome + (cidade ? ', de ' + cidade : '') + '. Acabei de pedir o orçamento no site: ' +
-        R.perfil[perfil] + ', obra de ' + area.toLocaleString('pt-BR') + ' m², ' + R.fase[fase] + '.';
+        R.perfil[perfil] + ', obra de ' + area.toLocaleString('pt-BR') + ' m², ' + R.fase[fase] + '.' +
+        (parceiro ? ' Fui indicado pelo parceiro ' + parceiro + '.' : '');
       document.getElementById('caixa').innerHTML =
         '<div class="ok"><div class="ic">✓</div><h2>Recebemos, ' + primeiro.replace(/[<>&"]/g,'') + '!</h2>' +
         '<p>A equipe MEP vai te chamar no WhatsApp para fechar o cálculo da sua obra. ' +
